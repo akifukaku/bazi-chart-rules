@@ -1,0 +1,438 @@
+{
+  "_source": "Produced by the chart pipeline that serves https://mingge.org (tyme4ts 1.5.2, zi rule 23:00), 2026-12-06.",
+  "cases": [
+    {
+      "name": "Beijing 1990 (China DST in force)",
+      "input": {
+        "year": 1990,
+        "month": 5,
+        "day": 15,
+        "hour": 10,
+        "minute": 0,
+        "longitude": 116.4,
+        "timeZone": "Asia/Shanghai"
+      },
+      "expected": {
+        "standardMeridian": 135,
+        "trueSolarTime": {
+          "year": 1990,
+          "month": 5,
+          "day": 15,
+          "hour": 8,
+          "minute": 49
+        },
+        "pillars": {
+          "year": "庚午",
+          "month": "辛巳",
+          "day": "庚辰",
+          "hour": "庚辰"
+        }
+      }
+    },
+    {
+      "name": "No birthplace: no correction",
+      "input": {
+        "year": 1990,
+        "month": 5,
+        "day": 15,
+        "hour": 10,
+        "minute": 0
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 1990,
+          "month": 5,
+          "day": 15,
+          "hour": 10,
+          "minute": 0
+        },
+        "pillars": {
+          "year": "庚午",
+          "month": "辛巳",
+          "day": "庚辰",
+          "hour": "辛巳"
+        }
+      }
+    },
+    {
+      "name": "Lichun 2024, one minute before (no correction)",
+      "input": {
+        "year": 2024,
+        "month": 2,
+        "day": 4,
+        "hour": 16,
+        "minute": 26
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 2024,
+          "month": 2,
+          "day": 4,
+          "hour": 16,
+          "minute": 26
+        },
+        "pillars": {
+          "year": "癸卯",
+          "month": "乙丑",
+          "day": "戊戌",
+          "hour": "庚申"
+        }
+      }
+    },
+    {
+      "name": "Lichun 2024, one minute after (no correction)",
+      "input": {
+        "year": 2024,
+        "month": 2,
+        "day": 4,
+        "hour": 16,
+        "minute": 28
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 2024,
+          "month": 2,
+          "day": 4,
+          "hour": 16,
+          "minute": 28
+        },
+        "pillars": {
+          "year": "甲辰",
+          "month": "丙寅",
+          "day": "戊戌",
+          "hour": "庚申"
+        }
+      }
+    },
+    {
+      "name": "Jingzhe 2023 month boundary, before",
+      "input": {
+        "year": 2023,
+        "month": 3,
+        "day": 6,
+        "hour": 4,
+        "minute": 30
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 2023,
+          "month": 3,
+          "day": 6,
+          "hour": 4,
+          "minute": 30
+        },
+        "pillars": {
+          "year": "癸卯",
+          "month": "甲寅",
+          "day": "癸亥",
+          "hour": "甲寅"
+        }
+      }
+    },
+    {
+      "name": "Jingzhe 2023 month boundary, after",
+      "input": {
+        "year": 2023,
+        "month": 3,
+        "day": 6,
+        "hour": 4,
+        "minute": 40
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 2023,
+          "month": 3,
+          "day": 6,
+          "hour": 4,
+          "minute": 40
+        },
+        "pillars": {
+          "year": "癸卯",
+          "month": "乙卯",
+          "day": "癸亥",
+          "hour": "甲寅"
+        }
+      }
+    },
+    {
+      "name": "23:30, day changes at 23:00 (default rule)",
+      "input": {
+        "year": 1988,
+        "month": 8,
+        "day": 8,
+        "hour": 23,
+        "minute": 30
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 1988,
+          "month": 8,
+          "day": 8,
+          "hour": 23,
+          "minute": 30
+        },
+        "pillars": {
+          "year": "戊辰",
+          "month": "庚申",
+          "day": "丙申",
+          "hour": "戊子"
+        }
+      }
+    },
+    {
+      "name": "00:30, early zi hour",
+      "input": {
+        "year": 1988,
+        "month": 8,
+        "day": 9,
+        "hour": 0,
+        "minute": 30
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 1988,
+          "month": 8,
+          "day": 9,
+          "hour": 0,
+          "minute": 30
+        },
+        "pillars": {
+          "year": "戊辰",
+          "month": "庚申",
+          "day": "丙申",
+          "hour": "戊子"
+        }
+      }
+    },
+    {
+      "name": "Beijing DST summer 1988",
+      "input": {
+        "year": 1988,
+        "month": 7,
+        "day": 10,
+        "hour": 10,
+        "minute": 0,
+        "longitude": 116.4,
+        "timeZone": "Asia/Shanghai"
+      },
+      "expected": {
+        "standardMeridian": 135,
+        "trueSolarTime": {
+          "year": 1988,
+          "month": 7,
+          "day": 10,
+          "hour": 8,
+          "minute": 40
+        },
+        "pillars": {
+          "year": "戊辰",
+          "month": "己未",
+          "day": "丙寅",
+          "hour": "壬辰"
+        }
+      }
+    },
+    {
+      "name": "Beijing DST summer 1988, record not on DST",
+      "input": {
+        "year": 1988,
+        "month": 7,
+        "day": 10,
+        "hour": 10,
+        "minute": 0,
+        "longitude": 116.4,
+        "timeZone": "Asia/Shanghai",
+        "ignoreDst": true
+      },
+      "expected": {
+        "standardMeridian": 120,
+        "trueSolarTime": {
+          "year": 1988,
+          "month": 7,
+          "day": 10,
+          "hour": 9,
+          "minute": 40
+        },
+        "pillars": {
+          "year": "戊辰",
+          "month": "己未",
+          "day": "丙寅",
+          "hour": "癸巳"
+        }
+      }
+    },
+    {
+      "name": "Kashgar on Beijing time",
+      "input": {
+        "year": 2000,
+        "month": 6,
+        "day": 1,
+        "hour": 12,
+        "minute": 0,
+        "longitude": 75.99,
+        "timeZone": "Asia/Shanghai"
+      },
+      "expected": {
+        "standardMeridian": 120,
+        "trueSolarTime": {
+          "year": 2000,
+          "month": 6,
+          "day": 1,
+          "hour": 9,
+          "minute": 6
+        },
+        "pillars": {
+          "year": "庚辰",
+          "month": "辛巳",
+          "day": "庚寅",
+          "hour": "辛巳"
+        }
+      }
+    },
+    {
+      "name": "New York, DST",
+      "input": {
+        "year": 1985,
+        "month": 7,
+        "day": 3,
+        "hour": 6,
+        "minute": 15,
+        "longitude": -74.006,
+        "timeZone": "America/New_York"
+      },
+      "expected": {
+        "standardMeridian": -60,
+        "trueSolarTime": {
+          "year": 1985,
+          "month": 7,
+          "day": 3,
+          "hour": 5,
+          "minute": 15
+        },
+        "pillars": {
+          "year": "乙丑",
+          "month": "壬午",
+          "day": "癸卯",
+          "hour": "乙卯"
+        }
+      }
+    },
+    {
+      "name": "Equation of time pushes across hour start (Feb)",
+      "input": {
+        "year": 1995,
+        "month": 2,
+        "day": 11,
+        "hour": 1,
+        "minute": 5,
+        "longitude": 120,
+        "timeZone": "Asia/Shanghai"
+      },
+      "expected": {
+        "standardMeridian": 120,
+        "trueSolarTime": {
+          "year": 1995,
+          "month": 2,
+          "day": 11,
+          "hour": 0,
+          "minute": 51
+        },
+        "pillars": {
+          "year": "乙亥",
+          "month": "戊寅",
+          "day": "癸酉",
+          "hour": "壬子"
+        }
+      }
+    },
+    {
+      "name": "Equation of time pushes across hour start (Nov)",
+      "input": {
+        "year": 1995,
+        "month": 11,
+        "day": 3,
+        "hour": 0,
+        "minute": 50,
+        "longitude": 120,
+        "timeZone": "Asia/Shanghai"
+      },
+      "expected": {
+        "standardMeridian": 120,
+        "trueSolarTime": {
+          "year": 1995,
+          "month": 11,
+          "day": 3,
+          "hour": 1,
+          "minute": 6
+        },
+        "pillars": {
+          "year": "乙亥",
+          "month": "丙戌",
+          "day": "戊戌",
+          "hour": "癸丑"
+        }
+      }
+    },
+    {
+      "name": "Pre-Gregorian date (Julian calendar)",
+      "input": {
+        "year": 1500,
+        "month": 2,
+        "day": 29,
+        "hour": 12,
+        "minute": 0
+      },
+      "expected": {
+        "standardMeridian": null,
+        "trueSolarTime": {
+          "year": 1500,
+          "month": 2,
+          "day": 29,
+          "hour": 12,
+          "minute": 0
+        },
+        "pillars": {
+          "year": "庚申",
+          "month": "己卯",
+          "day": "乙酉",
+          "hour": "壬午"
+        }
+      }
+    },
+    {
+      "name": "Tokyo",
+      "input": {
+        "year": 1975,
+        "month": 12,
+        "day": 25,
+        "hour": 18,
+        "minute": 45,
+        "longitude": 139.69,
+        "timeZone": "Asia/Tokyo"
+      },
+      "expected": {
+        "standardMeridian": 135,
+        "trueSolarTime": {
+          "year": 1975,
+          "month": 12,
+          "day": 25,
+          "hour": 19,
+          "minute": 4
+        },
+        "pillars": {
+          "year": "乙卯",
+          "month": "戊子",
+          "day": "乙巳",
+          "hour": "丙戌"
+        }
+      }
+    }
+  ]
+}

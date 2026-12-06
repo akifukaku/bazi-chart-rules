@@ -1,0 +1,40 @@
+{
+  "name": "bazi-chart-rules",
+  "version": "0.1.0",
+  "description": "Calendar conventions for casting a BaZi (Four Pillars) chart: true solar time (longitude + equation of time), historical time zones and DST, solar-term month boundaries, and the zi-hour day change. Built on tyme4ts.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": ["bazi", "four-pillars", "chinese-calendar", "true-solar-time", "equation-of-time", "solar-terms", "jieqi", "八字", "四柱", "真太阳时", "节气"],
+  "homepage": "https://github.com/akifukaku/bazi-chart-rules#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akifukaku/bazi-chart-rules.git"
+  },
+  "bugs": "https://github.com/akifukaku/bazi-chart-rules/issues",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "tyme4ts": "^1.5.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
